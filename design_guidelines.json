@@ -1,0 +1,197 @@
+{
+  "project_name": "Vert Marketing Website",
+  "theme": "Light Mode - Swiss High-Contrast & Premium SaaS",
+  "typography": {
+    "headings": {
+      "family": "Outfit, sans-serif",
+      "weights": ["400", "500", "700"],
+      "usage": "Use tight letter spacing (tracking-tight to tracking-tighter) for all headings. The tone is confident and opinionated.",
+      "scales": {
+        "h1": "text-5xl md:text-6xl lg:text-[5.5rem] leading-[0.95] tracking-tighter font-medium",
+        "h2": "text-3xl md:text-5xl leading-tight tracking-tight font-medium",
+        "h3": "text-2xl md:text-3xl leading-snug tracking-tight",
+        "h4": "text-lg md:text-xl font-medium"
+      }
+    },
+    "body": {
+      "family": "Manrope, sans-serif",
+      "weights": ["400", "500"],
+      "scales": {
+        "base": "text-base md:text-lg leading-relaxed text-foreground/80",
+        "small": "text-sm leading-normal text-foreground/60"
+      }
+    },
+    "accents": {
+      "overlines": "text-xs md:text-sm uppercase tracking-[0.2em] font-semibold text-primary"
+    },
+    "rules": [
+      "Never use Inter for headings.",
+      "Ensure heading jumps do not exceed 2 Tailwind steps.",
+      "Use optical alignment for all text blocks."
+    ]
+  },
+  "colors": {
+    "background": "#F9F9F8",
+    "foreground": "#0A0A0A",
+    "primary": "#0A0A0A",
+    "primary_foreground": "#FFFFFF",
+    "accent_brand": "#05483F",
+    "muted": "#F3F3F1",
+    "muted_foreground": "#737373",
+    "border": "#E5E5E3",
+    "card": "#FFFFFF",
+    "card_foreground": "#0A0A0A",
+    "glass_background": "rgba(255, 255, 255, 0.8)",
+    "rules": [
+      "No full-screen gradients. Use solid colors with noise/texture.",
+      "Text contrast must be APCA compliant.",
+      "Primary brand color is deep forest green, used sparingly for specific highlights or active states."
+    ]
+  },
+  "visual_enhancers": {
+    "shadows": {
+      "ambient": "shadow-[0_8px_30px_rgb(0,0,0,0.04)]",
+      "hover": "shadow-[0_20px_40px_rgb(0,0,0,0.08)]",
+      "inner": "shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]"
+    },
+    "borders": {
+      "subtle": "border border-border/60",
+      "focus": "ring-2 ring-primary ring-offset-2 ring-offset-background"
+    },
+    "radii": {
+      "card": "rounded-2xl",
+      "button": "rounded-full",
+      "badge": "rounded-md"
+    },
+    "surfaces": {
+      "glassmorphism": "backdrop-blur-xl bg-white/80 border border-white/40 shadow-sm",
+      "flat": "bg-white border border-border"
+    }
+  },
+  "grids_and_layouts": {
+    "spacing_protocol": "Use generous spacing. Section padding should be py-24 or py-32 on desktop. Gap between major elements should be gap-8 to gap-16.",
+    "bento_grid": {
+      "container": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6",
+      "hero_card": "col-span-1 md:col-span-2 lg:col-span-2 row-span-2",
+      "tall_card": "col-span-1 row-span-2",
+      "standard_card": "col-span-1 row-span-1"
+    },
+    "alignment": "Left-align dense text and grids. Center-align hero text only if balanced. Never use 'text-align: center' globally."
+  },
+  "motion": {
+    "kinetic_hero": "Wrap each line of the H1 in a span with 'overflow-hidden'. Animate the inner span from 'y: 100%' to 'y: 0' with a custom cubic-bezier(0.16, 1, 0.3, 1) over 0.8s, staggered by 0.1s.",
+    "scroll_reveals": "Use Framer Motion 'whileInView'. Fade up (y: 20 -> 0, opacity: 0 -> 1) with 0.6s duration. Trigger once per section.",
+    "parallax": "Use Framer Motion useScroll and useTransform to move background abstract shapes or imagery at a slower rate than the scroll (e.g., y: [0, 150]).",
+    "marquee": "Use a slow, smooth infinite horizontal translation for social proof and features using Framer Motion.",
+    "interactions": "Buttons scale to 0.98 on tap. Cards elevate slightly (-translate-y-1) on hover."
+  },
+  "components": {
+    "header": "Fixed top, z-50, crystal glassmorphism (NEVER completely transparent). Logo left, Nav center, CTA right.",
+    "buttons": "Pill-shaped (rounded-full). Primary is black with white text. Secondary is white with subtle border. Include group-hover arrow translation.",
+    "social_proof": "Horizontal infinite scrolling marquee of logos in grayscale/opacity-60, turning full opacity on hover.",
+    "manifesto_section": "Numbered list of problems. Large typography. Sticky scroll layout where text stays pinned while visuals scroll on the right.",
+    "how_it_works": "Vertical timeline with a connected line. 5 steps. Each step highlights as it enters the viewport.",
+    "capabilities_grid": "11-card Bento grid. Mix of large visual cards and small metric/text cards.",
+    "comparison_table": "Minimalist table. Checkmarks for Vert, dashes for competitors. Hide standard table borders, use row background hover.",
+    "faq": "Shadcn accordion. Minimalist styling, border-b only. Plus/Minus icons.",
+    "demo_modal": "Shadcn Dialog component containing a Shadcn Form (Input, Label, Button). Collects Name, Email, Company. Use Sonner for success toast."
+  },
+  "accessibility": {
+    "focus": "All interactive elements must have visible focus rings (focus-visible:ring-2).",
+    "contrast": "Text must meet APCA or WCAG AA standard against its background.",
+    "aria": "Use aria-labels for icon-only buttons. Add 'aria-hidden' to purely decorative animations.",
+    "testing": "All interactive elements MUST include a 'data-testid' attribute (e.g., data-testid='hero-cta-demo')."
+  },
+  "media": {
+    "logos": [
+      {
+        "url": "https://images.unsplash.com/photo-1644166186783-35d911470ff0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwxfHxicmFuZCUyMGxvZ28lMjB3aGl0ZSUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzg1ODQ0ODU1fDA&ixlib=rb-4.1.0&q=85",
+        "category": "social_proof",
+        "description": "Mercedes Logo"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1700887938966-01f0450aee8c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwzfHxicmFuZCUyMGxvZ28lMjB3aGl0ZSUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzg1ODQ0ODU1fDA&ixlib=rb-4.1.0&q=85",
+        "category": "social_proof",
+        "description": "Coca Cola Logo"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1586867026567-b9b63ae58472?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHw0fHxicmFuZCUyMGxvZ28lMjB3aGl0ZSUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzg1ODQ0ODU1fDA&ixlib=rb-4.1.0&q=85",
+        "category": "social_proof",
+        "description": "Marshall Logo"
+      },
+      {
+        "url": "https://images.pexels.com/photos/26576975/pexels-photo-26576975.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "social_proof",
+        "description": "Favour Media Logo"
+      }
+    ],
+    "office_lifestyle": [
+      {
+        "url": "https://images.pexels.com/photos/7691759/pexels-photo-7691759.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "solution_visuals",
+        "description": "Finance professionals discussing trends"
+      },
+      {
+        "url": "https://images.pexels.com/photos/7698707/pexels-photo-7698707.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "solution_visuals",
+        "description": "Data analysis in modern office"
+      }
+    ],
+    "abstract_3d": [
+      {
+        "url": "https://images.unsplash.com/photo-1572890017053-6c1502df4fbf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwzfHxtaW5pbWFsaXN0JTIwYWJzdHJhY3QlMjBnZW9tZXRyaWMlMjAzZCUyMGxpZ2h0fGVufDB8fHx3aGl0ZXwxNzg1ODQ0ODU1fDA&ixlib=rb-4.1.0&q=85",
+        "category": "hero_background",
+        "description": "Abstract glass geometry"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1713562861618-b18992824170?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwYWJzdHJhY3QlMjBnZW9tZXRyaWMlMjAzZCUyMGxpZ2h0fGVufDB8fHx3aGl0ZXwxNzg1ODQ0ODU1fDA&ixlib=rb-4.1.0&q=85",
+        "category": "bento_card_backgrounds",
+        "description": "Hexagonal white abstract"
+      }
+    ]
+  },
+  "3d_libraries_and_steps": {
+    "libraries_to_install": [
+      "framer-motion",
+      "lucide-react",
+      "@studio-freight/react-lenis",
+      "clsx",
+      "tailwind-merge",
+      "sonner"
+    ],
+    "setup_steps": [
+      "Install required libraries using npm or yarn.",
+      "Initialize Lenis in a top-level wrapper component for smooth scrolling.",
+      "Configure Tailwind config with the specified color palette and font families.",
+      "Include Outfit and Manrope via Google Fonts in index.html.",
+      "Add Shadcn UI components for Accordion (FAQ) and Dialog (Demo Modal)."
+    ]
+  },
+  "instructions_to_main_agent": {
+    "step_1": "Setup the project layout. Create a layout wrapper that includes the Crystal Glassmorphism Header, the main content area, and a large Footer.",
+    "step_2": "Implement the Hero Section. Use Framer Motion to create the kinetic line-by-line reveal of the main headline. Do not use generic centered layouts; use an opinionated, slightly asymmetrical layout or a striking center-aligned layout if it feels extremely premium like Stripe.",
+    "step_3": "Build the Social Proof marquee. Map through the logo images provided and apply grayscale with hover-opacity effects.",
+    "step_4": "Develop the 'Problem' Manifesto Section. Use large typography and a numbered format. Make the text sticky on the left while complementary visuals or stats scroll on the right.",
+    "step_5": "Create the Capabilities Grid using the Bento CSS rules. Ensure each card has a white background, a subtle border, and a hover translation/shadow.",
+    "step_6": "Construct the Comparison Table. Keep it clean with minimal borders.",
+    "step_7": "Integrate the Shadcn Dialog for the 'Book a Demo' form. Include mock form submission logic that triggers a Sonner toast notification.",
+    "step_8": "Polish animations. Add framer-motion scroll reveals to all sections. Ensure performance is optimal.",
+    "step_9": "Review testing requirements. Ensure every interactive element has a data-testid attribute.",
+    "step_10": "All files must be .js/.jsx, no .tsx."
+  },
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Do not converge toward generic, 'on distribution' outputs. Avoid the 'AI slop' aesthetic. Make creative, distinctive frontends.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur). NEVER use completely transparent backgrounds over scrolling content.",
+    "You MUST NOT apply universal transition (e.g., transition: all). Always add transitions for specific interactive elements excluding transforms.",
+    "You MUST NOT center align the app container. Do not add '.App { text-align: center; }'.",
+    "Always use modern button styles like pill-shaped, or sharp buttons with interaction animations.",
+    "NEVER use AI assistant Emoji characters (like robot, brain, lightbulb) for icons. Use Lucide icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, custom selection states, and loading animations separate good from extraordinary.",
+    "Use predefined image URLs; NEVER use placeholder text for images or logos."
+  ]
+}
