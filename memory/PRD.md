@@ -36,6 +36,11 @@ Design the Vert marketing website: messaging, information architecture, and copy
 - Working demo modal → POST /api/leads → toast confirmation; GET /api/leads for review
 - Verified: curl POST/GET leads OK; UI form submission saved lead "Jamie Cole / Caldera Health"; all sections screenshot-verified; no console errors
 
+## Updates (Aug 27, 2026)
+- Removed the SocialProof section from the homepage per visual edit request.
+- Tightened the top-of-page flow so the Hero now transitions directly into the Problem section.
+- Verified visually: Hero, navigation, and Problem section still render correctly with no layout gap or overflow.
+
 ## Messaging Rationale (why each decision positions Vert differently)
 - "The AI workspace finance runs on" — claims a category (workspace/OS) instead of a feature (automation/bookkeeping), mirroring how Linear/Vercel named their category.
 - "Teammates, not tools" — separates from copilot/chatbot framing; agents execute, humans approve.
@@ -48,7 +53,7 @@ Design the Vert marketing website: messaging, information architecture, and copy
 ## Backlog
 - P0: (none — core delivered)
 - P1: Admin view page for saved demo leads (currently curl/DB only)
-- P1: Real customer logos/quotes when available
+- P1: Reintroduce social proof later only if real customer logos/quotes are available
 - P2: Interactive product tour / live demo sandbox
 - P2: Email notification on new lead (Resend)
 - P2: Blog/content hub, careers page, legal pages (privacy, terms)

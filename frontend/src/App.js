@@ -3,7 +3,6 @@ import Lenis from "lenis";
 import "@/App.css";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import SocialProof from "@/components/SocialProof";
 import Manifesto from "@/components/Manifesto";
 import Solution from "@/components/Solution";
 import HowItWorks from "@/components/HowItWorks";
@@ -40,7 +39,6 @@ export default function App() {
       <Header onBookDemo={openDemo} />
       <main>
         <Hero onBookDemo={openDemo} />
-        <SocialProof />
         <Manifesto />
         <Solution />
         <HowItWorks />
