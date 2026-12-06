@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { @apply bg-white text-ink font-sans antialiased; }
+h1,h2,h3,h4 { @apply font-heading; }
+*:focus-visible { @apply outline-none ring-2 ring-brand ring-offset-2; }
+.prose-vert p { @apply my-2 leading-relaxed; }
+.prose-vert ul { @apply list-disc pl-5 my-2; }
+.prose-vert ol { @apply list-decimal pl-5 my-2; }
+.prose-vert h1,.prose-vert h2,.prose-vert h3 { @apply font-heading font-medium mt-4 mb-1; }
+.prose-vert table { @apply text-sm border-collapse my-2; }
+.prose-vert th,.prose-vert td { @apply border border-line px-2 py-1; }
+.prose-vert blockquote { @apply border-l-2 border-line pl-3 text-muted; }
+.prose-vert strong { @apply font-semibold; }
+.src-flash { animation: flash 1.6s ease-out; }
+@keyframes flash { 0% { background:#EAF3F1; box-shadow:0 0 0 2px #05483F; } 100% { background:transparent; box-shadow:0 0 0 0 transparent; } }
+mark { @apply bg-mist text-ink rounded px-0.5; }
+@media print {
+  .no-print { display:none !important; }
+  body { background:white; }
+}

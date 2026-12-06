@@ -1,0 +1,12 @@
+# Data layer quick reference (for the research builder)
+
+1. Import models from `app.models` (`Document, DocumentVersion, Chunk, Relation, Source, IngestJob, IngestItem, Tenant, User, ApiKey, AuditLog, Conversation, Message, CitationCheck, SearchLog`); value sets in `app.models.enums`.
+2. DB: `from app.core.db import get_db` (FastAPI async dependency, asyncpg) and `sync_session()` for scripts; settings via `from app.core.config import settings`.
+3. Auth: `from app.core.security import current_user, require_role, optional_user, tenant_scope`; rate limit `Depends(app.core.ratelimit.rate_limit)`; audit `await app.core.audit.audit(db, "action", user=u, target=..., meta={})`.
+4. `documents`: one row per authority (unique source_id+external_id); `doc_type`, `authority_level`, `status`, `citation` ('ITAA 1997', '[2010] HCA 40', 'TR 2024/3'), `court`, dates, `legislative_refs` text[] normalised as `'ITAA1997 s 8-1'`, `'ITAA1936 s 109D'`, `'GSTA1999 s 9-5'`, `current_version_id`.
+5. `document_versions`: append-only; FRL compilations each get a row with `valid_from`/`valid_to` (point-in-time law). Only chunks of the version you want: filter `Chunk.version_id == Document.current_version_id` for "current law".
+6. `chunks`: `anchor` ('s 8-1', 's 109D', 'para 42', 'Div 7A'), `heading_path` ('Chapter 2 > Part 2-5 > Division 8 > s 8-1'), `text`, `tokens`, `tsv` (generated tsvector, GIN index; query with `websearch_to_tsquery('english', q)`), `embedding vector(384)` (HNSW cosine; use `Chunk.embedding.cosine_distance(vec)`), `embedding_model` = 'BAAI/bge-small-en-v1.5'.
+7. Query embeddings must use the same model: fastembed `TextEmbedding("BAAI/bge-small-en-v1.5")`; helper `app.ingest.embed.embed_query(text) -> list[float]` (bge query prefix applied).
+8. `relations`: from_document_id -> to_document_id (nullable when unresolved; then `to_ref` holds e.g. 'ITAA1997 s 8-1', '[2010] HCA 40', 'TR 2024/3'); rel_type in enums.REL_TYPES; `evidence_chunk_id` points at the chunk containing the citation.
+9. Write `SearchLog(tenant_id, ms)` per retrieval and `CitationCheck(message_id, total, verified, unsupported, coverage)` per answer — /api/admin/stats reads them for p50/p95 and verification rate.
+10. Ingestion builder owns `/api/auth/*`, `/api/admin/*`, `/api/documents/*`, `/api/chunks/*`, `/api/graph/*`. Register research routers in `app/main.py::include_routers` (or expose `ROUTERS` list in `app/api/routers.py`, auto-included).
